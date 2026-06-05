@@ -1,0 +1,50 @@
+body {
+    background-color: #e8f4ff;
+    color: #0f172a;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Esconder barra de rolagem mas manter funcionalidade */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #dbe9ff;
+}
+::-webkit-scrollbar-thumb {
+    background: #3f7cff;
+    border-radius: 3px;
+}
+
+/* Animação suave de pulsação para botões e corações */
+@keyframes pulse-soft {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.9; }
+}
+.pulse-heart {
+    animation: pulse-soft 2s infinite ease-in-out;
+}
+
+/* Efeito de digitação */
+.typing-cursor::after {
+    content: '|';
+    animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+    from, to { color: transparent; }
+    50% { color: #e05a5a; }
+}
+
+/* Flutuação de corações em background */
+.heart-float {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatUp 8s linear infinite;
+    opacity: 0.2;
+}
+@keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 0.2; }
+    100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+}
