@@ -48,3 +48,28 @@ body {
     0% { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 0.2; }
     100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
 }
+
+/* Helpers responsivos e para imagens em retrato */
+.portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Timeline: garantir espaçamento consistente e apresentação em colunas no desktop */
+@media (min-width: 768px) {
+    .timeline-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        align-items: start;
+    }
+}
+
+/* Melhorar legibilidade do texto em telas grandes */
+@media (min-width: 1280px) {
+    body {
+        font-size: 1.03rem;
+    }
+}

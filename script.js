@@ -163,28 +163,41 @@ function startTypewriter() {
 
 // CARROSSEL DE FOTOS
 let currentSlideIndex = 0;
-const slides = document.querySelectorAll('.carousel-slide');
+let slides = Array.from(document.querySelectorAll('.carousel-slide'));
 
 function showSlide(index) {
-    slides.forEach(slide => slide.classList.replace('opacity-100', 'opacity-0'));
-    
+    if (!slides || slides.length === 0) return;
+    slides.forEach((slide, i) => {
+        if (i === index) {
+            slide.classList.remove('opacity-0');
+            slide.classList.add('opacity-100');
+        } else {
+            slide.classList.remove('opacity-100');
+            slide.classList.add('opacity-0');
+        }
+    });
     currentSlideIndex = index;
     if (currentSlideIndex >= slides.length) currentSlideIndex = 0;
     if (currentSlideIndex < 0) currentSlideIndex = slides.length - 1;
-
-    slides[currentSlideIndex].classList.replace('opacity-0', 'opacity-100');
 }
 
 function nextSlide() {
-    showSlide(currentSlideIndex + 1);
+    if (!slides || slides.length === 0) return;
+    showSlide((currentSlideIndex + 1) % slides.length);
 }
 
 function prevSlide() {
-    showSlide(currentSlideIndex - 1);
+    if (!slides || slides.length === 0) return;
+    showSlide((currentSlideIndex - 1 + slides.length) % slides.length);
 }
 
-// Passagem automática do carrossel de 6 em 6 segundos
-setInterval(nextSlide, 6000);
+// Inicializar carrossel se existirem slides
+if (slides.length > 0) {
+    showSlide(0);
+    if (slides.length > 1) {
+        setInterval(nextSlide, 6000);
+    }
+}
 
 // 5. Modais de Informações e Cápsulas Bloqueadas
 const capsuleInfo = {
