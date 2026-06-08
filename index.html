@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roosevelt & Quéren - O Nosso Amor</title>
+    <!-- Tailwind CSS para Estilização de Alta Qualidade -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonte Elegante Serif e Sans-Serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Biblioteca de Confetes para o Final Surpresa -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#e8f4ff',
+                        cardBg: '#1c2f65',
+                        accent: {
+                            light: '#8cc5ff',
+                            DEFAULT: '#3f7cff',
+                            dark: '#1f4dcc',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="relative min-h-screen">
+
+    <!-- Áudio de Fundo Oculto (Substitua o link de exemplo pela sua música) -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+        O seu navegador não suporta áudio de fundo.
+    </audio>
+
+    <!-- Botão de Controlo de Música Flutuante (Aparece após entrar) -->
+    <div id="musicControl" class="fixed bottom-6 right-6 z-50 hidden">
+        <button onclick="toggleMusic()" class="bg-cardBg border border-accent/30 text-accent p-4 rounded-full shadow-lg hover:bg-accent hover:text-white transition-all duration-300 flex items-center justify-center pulse-heart">
+            <i data-lucide="music" id="musicIcon" class="w-6 h-6"></i>
+        </button>
+    </div>
+
+    <!-- 1. TELA DE BOAS-VINDAS (SPLASH SCREEN) -->
+    <div id="welcomeScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center text-center p-6 transition-all duration-1000 ease-in-out bg-cover bg-center" style="background-image: linear-gradient(rgba(15, 14, 14, 0.75), rgba(15, 14, 14, 0.9)), url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=1200');">
+        <!-- Contentores em Destaque -->
+        <div class="max-w-2xl bg-slate-950/20 backdrop-blur-md p-8 rounded-2xl border border-sky-200/20 shadow-2xl">
+            <!-- Coração Pulsante -->
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent/20 text-accent mb-6 pulse-heart">
+                <i data-lucide="heart" class="w-8 h-8 fill-current"></i>
+            </div>
+            
+            <h1 class="font-serif text-5xl md:text-7xl font-bold tracking-wide text-white mb-4">
+                Roosevelt <span class="text-accent">&</span> Quéren
+            </h1>
+            
+            <p class="text-accent-light italic font-serif text-lg md:text-xl mb-8 tracking-wider">
+                "O nosso tempo juntos é o meu maior presente."
+            </p>
+            
+            <button onclick="enterHistory()" class="px-8 py-4 bg-accent hover:bg-accent-dark text-white font-semibold rounded-full shadow-xl hover:shadow-accent/40 transition-all duration-300 text-lg flex items-center gap-3 mx-auto transform hover:-translate-y-1">
+                Entrar na nossa história
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL (REVELADO APÓS CLIQUE) -->
+    <div id="mainContent" class="opacity-0 transition-opacity duration-1000 max-w-screen-xl mx-auto px-4 sm:px-6 md:px-10 py-12 relative z-10 hidden">
+        
+        <!-- CABEÇALHO -->
+        <header class="text-center mb-16">
+            <h1 class="font-serif text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-slate-950 mb-3">Roosevelt & Quéren</h1>
+            <p class="text-accent italic font-serif text-base md:text-lg">Celebrando o nosso amor desde 08 de Agosto de 2024</p>
+            <div class="w-24 h-[2px] bg-accent/50 mx-auto mt-6"></div>
+        </header>
+
+        <!-- CARROSSEL DE FOTOS -->
+        <section class="mb-16 relative">
+            <div class="relative w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl h-[40vh] sm:h-[48vh] md:h-[55vh] lg:h-[65vh]">
+                <!-- Slide 1 -->
+                <div class="carousel-slide absolute inset-0 transition-opacity duration-700 opacity-100 flex items-center justify-center bg-zinc-900">
+                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80&w=1000" alt="Momentos" class="max-h-full max-w-full object-contain md:object-cover object-center">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-6 text-center">
+                        <p class="font-serif italic text-base sm:text-lg md:text-xl text-white">"Cada segundo ao teu lado é inesquecível."</p>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="carousel-slide absolute inset-0 transition-opacity duration-700 opacity-0 flex items-center justify-center bg-zinc-900">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=1000" alt="Amor" class="max-h-full max-w-full object-contain md:object-cover object-center">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-6 text-center">
+                        <p class="font-serif italic text-base sm:text-lg md:text-xl text-white">"O sorriso que acalma a minha alma."</p>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="carousel-slide absolute inset-0 transition-opacity duration-700 opacity-0 flex items-center justify-center bg-zinc-900">
+                    <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&q=80&w=1000" alt="História" class="max-h-full max-w-full object-contain md:object-cover object-center">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-6 text-center">
+                        <p class="font-serif italic text-base sm:text-lg md:text-xl text-white">"Escrever o futuro contigo é o meu melhor plano."</p>
+                    </div>
+                </div>
+
+                <!-- Controladores do Carrossel -->
+                <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-950/20 text-white hover:bg-accent transition-all">
+                    <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                </button>
+                <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-950/20 text-white hover:bg-accent transition-all">
+                    <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <p class="text-xs text-center text-slate-500 mt-3 italic">*Nota: Podes substituir estas imagens pelos teus próprios ficheiros de fotos no código.</p>
+        </section>
+
+        <!-- 2. CONTADOR DE RELACIONAMENTO ⏳ -->
+        <section class="mb-16 bg-cardBg border border-white/5 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-5">
+                <i data-lucide="clock" class="w-32 h-32 text-accent"></i>
+            </div>
+            
+            <h3 class="font-serif text-2xl md:text-3xl font-semibold text-center text-white mb-8 flex items-center justify-center gap-3">
+                Estamos juntos há...
+            </h3>
+
+            <!-- Grid de Contadores -->
+            <div class="grid grid-cols-3 md:grid-cols-6 gap-4 text-center">
+                <!-- Anos -->
+                <div class="bg-slate-950/20 p-4 rounded-xl border border-sky-200/20">
+                    <div id="years" class="text-3xl md:text-4xl font-bold text-accent font-serif">0</div>
+                    <div class="text-xs text-white/60 mt-1 uppercase tracking-wider">Anos</div>
+                </div>
+                <!-- Meses -->
+                <div class="bg-slate-950/20 p-4 rounded-xl border border-sky-200/20">
+                    <div id="months" class="text-3xl md:text-4xl font-bold text-accent font-serif">0</div>
+                    <div class="text-xs text-white/60 mt-1 uppercase tracking-wider">Meses</div>
+                </div>
+                <!-- Dias -->
+                <div class="bg-slate-950/20 p-4 rounded-xl border border-sky-200/20">
+                    <div id="days" class="text-3xl md:text-4xl font-bold text-accent font-serif">0</div>
+                    <div class="text-xs text-white/60 mt-1 uppercase tracking-wider">Dias</div>
+                </div>
+                <!-- Horas -->
+                <div class="bg-slate-950/20 p-4 rounded-xl border border-sky-200/20">
+                    <div id="hours" class="text-3xl md:text-4xl font-bold text-accent font-serif">0</div>
+                    <div class="text-xs text-white/60 mt-1 uppercase tracking-wider">Horas</div>
+                </div>
+                <!-- Minutos -->
+                <div class="bg-slate-950/20 p-4 rounded-xl border border-sky-200/20">
+                    <div id="minutes" class="text-3xl md:text-4xl font-bold text-accent font-serif">0</div>
+                    <div class="text-xs text-white/60 mt-1 uppercase tracking-wider">Minutos</div>
+                </div>
+                <!-- Segundos -->
+                <div class="bg-slate-950/20 p-4 rounded-xl border border-sky-200/20">
+                    <div id="seconds" class="text-3xl md:text-4xl font-bold text-accent font-serif">0</div>
+                    <div class="text-xs text-white/60 mt-1 uppercase tracking-wider">Segundos</div>
+                </div>
+            </div>
+            
+            <p class="text-center text-sm text-white italic mt-6 font-serif">
+                Desde o dia 08/08/2024 às 19:30, todos os instantes ganharam um novo sentido.
+            </p>
+        </section>
+
+        <!-- 3. CARTA DIGITAL 💌 (Com efeito de digitação) -->
+        <section class="mb-16 bg-cardBg border border-white/5 rounded-3xl p-8 shadow-2xl relative">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-accent text-white p-3 rounded-full shadow-lg">
+                <i data-lucide="mail" class="w-6 h-6"></i>
+            </div>
+            
+            <h3 class="font-serif text-2xl md:text-3xl font-semibold text-center text-white mt-4 mb-8">
+                Uma mensagem para ti:
+            </h3>
+
+            <!-- Bloco de Texto Elegante -->
+            <div class="bg-slate-950/15 p-6 rounded-2xl border border-sky-200/30 min-h-[220px]">
+                <p id="typedText" class="font-serif italic text-white/90 text-justify text-base md:text-lg leading-relaxed typing-cursor">
+                    <!-- O JavaScript vai digitar aqui o texto definido -->
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. LINHA DO TEMPO FOTOGRÁFICA 📸 -->
+        <section class="mb-16">
+            <h3 class="font-serif text-3xl font-semibold text-center text-slate-950 mb-12 flex items-center justify-center gap-3">
+                <i data-lucide="image" class="text-accent w-7 h-7"></i>
+                A Nossa Linha do Tempo
+            </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 timeline-grid">
+
+(continued...)
