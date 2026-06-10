@@ -38,11 +38,14 @@ body {
 
 /* Flutuação de corações em background */
 .heart-float {
-    position: absolute;
+    position: fixed; /* manter relativo ao viewport para cobrir toda a tela */
     pointer-events: none;
-    z-index: 0;
-    animation: floatUp 8s linear infinite;
-    opacity: 0.2;
+    left: 0;
+    bottom: 0;
+    z-index: 5; /* fica atrás do conteúdo principal (z-10) mas acima do background */
+    animation: floatUp 8s linear forwards;
+    opacity: 0.18;
+    will-change: transform, opacity;
 }
 @keyframes floatUp {
     0% { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 0.2; }
@@ -66,6 +69,45 @@ body {
         align-items: start;
     }
 }
+
+/* Carrossel dentro dos cartões da timeline */
+.timeline-carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+.timeline-carousel .tc-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 400ms ease, transform 400ms ease;
+    opacity: 0;
+}
+.timeline-carousel .tc-slide.opacity-visible {
+    opacity: 1;
+}
+.timeline-carousel img { width: 100%; height: 100%; object-fit: cover; }
+.tc-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(15,17,26,0.5);
+    border: 1px solid rgba(255,255,255,0.06);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+}
+.tc-btn:hover { background: rgba(63,124,255,0.9); }
+.tc-prev { left: 10px; }
+.tc-next { right: 10px; }
 
 /* Melhorar legibilidade do texto em telas grandes */
 @media (min-width: 1280px) {

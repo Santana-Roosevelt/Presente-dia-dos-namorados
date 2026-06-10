@@ -41,6 +41,8 @@ function enterHistory() {
             startTypewriter();
             // Iniciar corações flutuantes no fundo
             startHeartsBackground();
+            // Inicializar carrosséis da timeline
+            try { initTimelineCarousels(); } catch (e) { console.warn('initTimelineCarousels falhou:', e); }
         }, 50);
     }, 1000);
 }
@@ -197,6 +199,33 @@ if (slides.length > 0) {
     if (slides.length > 1) {
         setInterval(nextSlide, 6000);
     }
+}
+
+// Inicializar carrosséis dentro dos cartões da timeline
+function initTimelineCarousels() {
+    const carousels = Array.from(document.querySelectorAll('.timeline-carousel'));
+    carousels.forEach(carousel => {
+        const slides = Array.from(carousel.querySelectorAll('.tc-slide'));
+        if (!slides || slides.length === 0) return;
+        let idx = 0;
+        // garantir estado inicial
+        slides.forEach((s, i) => s.classList.toggle('opacity-visible', i === 0));
+
+        function show(i) {
+            slides.forEach((s, j) => s.classList.toggle('opacity-visible', j === i));
+            idx = i;
+        }
+
+        const prev = carousel.querySelector('.tc-prev');
+        const next = carousel.querySelector('.tc-next');
+        if (prev) prev.addEventListener('click', () => show((idx - 1 + slides.length) % slides.length));
+        if (next) next.addEventListener('click', () => show((idx + 1) % slides.length));
+
+        // autoplay sutil se tiver mais de 1 slide
+        if (slides.length > 1) {
+            setInterval(() => { show((idx + 1) % slides.length); }, 4500 + Math.floor(Math.random() * 2000));
+        }
+    });
 }
 
 // 5. Modais de Informações e Cápsulas Bloqueadas
@@ -356,18 +385,30 @@ function closeSurpriseModal() {
 
 // Geração de Corações Flutuantes em Background
 function startHeartsBackground() {
-    setInterval(() => {
-        const heart = document.createElement('div');
-        heart.classList.add('heart-float');
-        heart.innerHTML = '❤️';
-        heart.style.left = Math.random() * 100 + 'vw';
-        heart.style.animationDuration = (Math.random() * 4 + 6) + 's'; // Entre 6 e 10 segundos
-        heart.style.fontSize = (Math.random() * 15 + 10) + 'px'; // Tamanho variado
-        document.body.appendChild(heart);
+    // Gera grupos de corações com características aleatórias para preencher o fundo
+    const spawn = () => {
+        const count = Math.floor(Math.random() * 3) + 1; // 1 a 3 corações por batelada
+        for (let i = 0; i < count; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-float');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            const dur = (Math.random() * 6) + 6; // entre 6s e 12s
+            heart.style.animationDuration = dur + 's';
+            heart.style.fontSize = (Math.random() * 18 + 10) + 'px'; // Tamanho variado
+            heart.style.opacity = (Math.random() * 0.16 + 0.12).toFixed(2);
+            // pequena rotação inicial
+            heart.style.transform = `translateY(0) rotate(${Math.floor(Math.random() * 60 - 30)}deg)`;
+            document.body.appendChild(heart);
 
-        // Remover elemento após a animação acabar para poupar memória
-        setTimeout(() => {
-            heart.remove();
-        }, 10000);
-    }, 1500); // Cria um novo coração a cada 1.5s
+            // Remover elemento após a animação acabar para poupar memória
+            setTimeout(() => {
+                heart.remove();
+            }, (dur * 1000) + 500);
+        }
+    };
+
+    // Spawn inicial mais generoso e depois intervalos mais rápidos
+    spawn();
+    const interval = setInterval(spawn, 700); // bateladas a cada 700ms
 }
